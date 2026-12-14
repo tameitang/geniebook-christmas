@@ -1,0 +1,173 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Geniebook • Chị Bonnie • Điều phối Zoom</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1150px;padding:18px;background:#f2f6f7;color:#192d50;font:16px/1.5 Arial,sans-serif}header{background:#123659;color:white;padding:17px 22px;border-radius:15px}h1,h2,h3,p{margin:5px 0 10px}h1{font-size:24px}small{font-size:14px}button,select,input,textarea{font:inherit;padding:8px;border-radius:7px;border:1px solid #c4d0dc;max-width:100%}button{cursor:pointer;background:#006d5f;color:white;border:none;font-weight:bold;padding:9px 14px;margin:3px}button:disabled{opacity:.5;cursor:default}button:hover{filter:brightness(1.15)}nav{position:sticky;top:0;background:#f2f6f7;padding:8px 0;z-index:2}nav button{background:white;color:#163358}nav .on{background:#173858;color:white}section,article{background:white;margin:10px 0;padding:16px;border-radius:11px}textarea{width:100%}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:5px;border-bottom:1px solid #d9e1eb}th{font-size:14px}td input:not([type=checkbox]){width:100%;min-width:118px}input[type=checkbox]{width:22px;height:22px;accent-color:#007762}tr.ok{background:#e1f7ed}.T,.red{background:#a52541}.P{background:#205693}.N{background:#fff5dc;color:#594623}article{border-left:5px solid #057660}article.p{border-color:#205693}article.t{border-color:#a52541}article.n{border-color:#d69113}article button{float:right}article p{clear:both;white-space:pre-line}.tag{font-size:13px;font-weight:bold;display:inline-block;color:white;background-color:#166855;border-radius:4px;padding:2px 6px}#alert{position:fixed;bottom:10px;right:10px;max-width:90%;padding:12px;background:#162949;color:white;z-index:5;border-radius:10px}.board{overflow:auto}.done{background:#edf9ef}#status{color:#006557;font-weight:bold;padding:10px 0}#page{max-width:100%}dialog{width:min(680px,96vw);border:1px solid #ccc;border-radius:12px}dialog::backdrop{background:#1424409c}
+body{background:#f0f8ff;color:#262469;font-family:"Open Sans",Arial,sans-serif}header{background:linear-gradient(103deg,#252364,#154790);border-bottom:5px solid #25aae1}header img{float:right;width:175px;max-width:34%;border-radius:7px}header small{font-weight:bold;color:#ffcb86;letter-spacing:.5px}nav{background:#f0f8ff}nav button{color:#262469}nav .on{background:#262469}button{background:#006da3}.T,.red{background:#ae184a}.P{background:#453698}article{border-left-color:#21a9df}article.n{border-color:#ff772b}article.t{border-color:#ae184a}article.p{border-color:#453698}article b{display:inline-block;max-width:74%}#status{color:#006da3}input[type=checkbox]{accent-color:#007bb5}tr.ok{background:#e4f7ff}section,article{box-shadow:0 1px 3px #1b255414}#count,#rc,#qc{padding:10px 14px;background:#eff8ff;border-left:4px solid #21a9df;border-radius:5px;white-space:pre-line}#rounds{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}#rounds div{background:#f0f8ff;padding:9px 12px;border-radius:8px;flex:1;min-width:118px}#rounds b{display:block;color:#006da3}#alert{pointer-events:none}button:focus-visible{outline:3px solid #f78b39}textarea{resize:vertical}.board{margin-top:12px}#preview td:nth-child(2){width:55%}main{padding-bottom:16px} @media(max-width:650px){body{padding:6px}nav button{padding:7px;font-size:14px}section{padding:10px}#summary{font-size:13px}#stored{font-size:12px}}</style>
+<header><img alt="Geniebook" src="data:image/png;base64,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"><small>SAVE CHRISTMAS!　 /　19.12.2026　 •　14:00</small><h1>Chị Bonnie　/　Điều phối Zoom</h1>Dùng nội bộ • Chị Bonnie kiểm tra Zoom và gửi riêng cho Cô Tamei.</header><nav><button class=on>Tin nhắn Zoom</button><button>Radio • 6 bé</button><button>Chốt DS 3 thư</button><button>Chọn đúng món quà</button><button>Giveaway</button><button>Sổ Bubbles</button></nav><main><section><select id=page></select>  <select id=filter><option value="">Tất cả</option><option value=C>Cả phòng</option><option value=P>Gia đình</option><option value=T>Cô Tamei</option><option value=N>Nội bộ</option></select><p><small>Chọn đúng người nhận trên Zoom. Bấm chép để sửa tin trước khi sao chép. Công cụ không tự gửi tin.</small></p></section><div id=msgs></div></main>
+<main hidden><section><h2>Radio • Điểm danh 6 bé</h2><p>Dán danh sách Cô Tamei đã gửi vào ô tên đầu tiên, mỗi bé một dòng. Chọn tình trạng của từng bé ở mỗi lần kiểm tra.</p>
+<div class=board><table><thead><tr><th>Họ tên</th><th>Trước giờ live</th><th>Trước khi đọc thư 10 phút</th></tr></thead><tbody id=radio></tbody><tfoot><tr><td>Gửi riêng Cô Tamei</td><td><b id=n1></b><br><button id=b1>Chép lần 1</button></td><td><b id=n2></b><br><button id=b2>Chép lần 2</button></td></tr></tfoot></table></div>
+<p><small>Nếu Santa đọc thư lúc 14:20, kiểm tra lại lúc 14:10. Khi có thay đổi, sửa cột thứ hai và chép lại.</small></p></section></main>
+
+<main hidden><section><h2>Chốt DS 3 thư • 100 Bubbles mỗi bé</h2><p>Ghi theo thứ tự Santa đọc. Chọn từ danh sách 6 bé hoặc gõ họ tên bé thay thế đã xác nhận trên Zoom.</p><datalist id=pick></datalist><div id=three></div><p id=rc></p><button id=lockR>Lưu</button><button id=changeR hidden>Sửa tên</button></section></main>
+<main hidden><section><h2>Chọn đúng món quà • 9 bé • 450 Bubbles</h2>
+<p>Dán 9 họ tên, mỗi bé một dòng. Mỗi bé nhận 50 Bubbles. Quà này được ghi riêng, không loại bé khỏi Giveaway.</p>
+<textarea id=quiz rows=9 placeholder="Mỗi dòng một họ tên" spellcheck=false></textarea><p id=qc role=status></p>
+<button id=lockQ>Chốt 9 bé</button><button id=copyQ>Chép họ tên</button><div id=qview></div></section></main>
+<main hidden><section><h2>Giveaway • 34 bé • 2.200 Bubbles</h2>
+<p>Dán họ tên các bé đã gửi thư và đang ở Zoom, mỗi bé một dòng. Hệ thống lọc tên trùng và những bé đã chốt ở Radio. Có thể xáo trước khi chốt 3 thư.</p>
+<div id=rounds></div>
+<textarea rows=6 id=gift placeholder="Dán một cột họ tên đầy đủ" spellcheck=false></textarea><p id=count role=status></p>
+<button id=mix>Xáo tên</button><button id=lockG>Chốt 34 bé</button><button id=g>Chép 34 họ tên</button>
+<p>Kiểm tra bảng bên dưới trước khi chốt. Nếu có hơn 34 bé, lấy 34 tên đầu theo thứ tự hiện tại. Gửi riêng cho Cô Tamei dán vào Host V10, giữ nguyên thứ tự. Muốn đổi một bé, mở khóa và sửa đúng dòng trong bảng.</p>
+<div id=preview></div></section></main>
+<main hidden><section><h2>Sổ cộng Bubbles</h2><p>Đối chiếu với kết quả đã công bố. Đánh dấu khi đã cộng thưởng thực tế. Tải lại CSV sau mỗi đợt cập nhật.</p><div id=ledger></div></section></main>
+<section style="position:sticky;bottom:0;border-top:3px solid #25aae1;padding:9px"><button id=save style="float:right;background:#262469">Save • Tải CSV</button><b id=summary></b><br><small id=stored></small></section>
+<div hidden id=alert></div><dialog id=box><h3 id=who></h3><textarea rows=7 id=edit></textarea><button id=copy>Chép nội dung</button><button onclick="$('box').close()">Đóng</button></dialog>
+<script>
+const $=id=>document.getElementById(id);const data=[["@Đón lớp và điểm danh Radio", "13:55–14:03   •   Slide 1–5"], ["C", "13:55 • S01 • Sắp bắt đầu", "Kính chào quý phụ huynh và các con! Chỉ còn ít phút nữa, “Save Christmas – Biệt Đội Giải Cứu Giáng Sinh” sẽ bắt đầu. Cả nhà đã nhìn thấy slide mở đầu và nghe rõ tiếng chuông chưa ạ? Nếu thấy hình và nghe rõ, các con gõ “Ho ho ho!” vào chat nhé. Nếu thiếu hình hoặc tiếng, ba mẹ nhắn riêng cho Cô Bonnie để cô hỗ trợ ạ."], ["C", "13:56 • S01 • Đổi tên Zoom trước khi điểm danh", "🎄 Ba mẹ và các con ơi, để Cô Bonnie điểm danh và cộng Bubbles đúng cho từng bạn, ba mẹ giúp con đổi tên hiển thị trên Zoom thành HỌ VÀ TÊN ĐẦY ĐỦ CỦA CON nhé!\n\nVào Participants (Người tham gia) → chọn tên đang hiển thị của mình → Rename (Đổi tên) → nhập họ và tên của con. Nếu không thấy nút đổi tên, ba mẹ nhắn riêng cho Cô Bonnie để cô hỗ trợ ạ. Cô cảm ơn cả nhà!"], ["N", "Trước 14:00 • Lần 1", "Dùng danh sách 6 bé Cô Tamei đã gửi. Đánh dấu các bé có mặt trên Zoom và báo riêng cho cô."], ["T", "13:58 • Báo lần 1", "Cô Tamei ơi, hiện có [số]/6 bé trong Zoom gồm [họ tên các bé có mặt]. Chị sẽ kiểm tra lại trước phần đọc thư 10 phút nhé."], ["P", "Chỉ hỏi riêng khi tên Zoom chưa khớp", "Chào ba mẹ, Cô Bonnie từ Geniebook đây ạ. Bé [tên gọi] đang tham gia bằng tài khoản Zoom này cùng gia đình mình phải không ạ? Cô cảm ơn ba mẹ!"], ["C", "14:00 • S02 • Chào lớp", "Chào mừng cả nhà đến với Geniebook! Cô Bonnie sẽ đồng hành cùng cả nhà trong phần chat Zoom hôm nay. Các con sẽ cùng Cô Tamei tìm túi quà, ghép quà với ba lá thư, gặp Santa trên Christmas Radio và đón chờ phần Bubbles cuối chương trình!"], ["C", "14:02 • S03–05 • Khi cô hỏi về bản đồ", "Santa thường làm việc ở phòng nào nhỉ? Các con gõ tên căn phòng bằng tiếng Anh nhé. Chúng ta cùng nhau hỗ trợ Cô Tamei nha!"], ["N", "S06 • Khi Santa gọi", "Chờ cuộc gọi kết thúc mới gửi câu hỏi. Nếu cả lớp chưa nghe rõ, báo riêng Cô Tamei."], ["C", "S06–07 • Sau cuộc gọi", "Santa vừa gọi! Các con nghe thấy tên căn phòng nào? Gõ tên phòng vào chat để dẫn đường cho Cô Tamei nhé!"], ["C", "S08–09 • Khi hiện phòng khách", "Con tìm thấy chiếc túi chưa? Gõ “It’s under…” hoặc “It’s next to…” rồi thêm đồ vật con nhìn thấy nhé!"], ["N", "14:10 • Lần 2", "Kiểm tra lại cả 6 bé trước khi Santa đọc thư 10 phút. Nếu giờ đọc thay đổi, điều chỉnh theo giờ thực tế."], ["T", "Báo lần 2", "Cô Tamei ơi, còn [số]/6 bé trong Zoom gồm [họ tên]. Hiện [đủ 3 bé / thiếu … bé]."], ["@Giải cứu túi quà và lên sóng", "14:10–14:27   •   Slide 14–29"], ["N", "Chọn đúng món quà", "Gửi từng tin ngay khi cả A và B xuất hiện. Theo thứ tự tin nhắn trong Zoom, ghi 3 bé trả lời đúng nhanh nhất mỗi lượt. Tab Chọn đúng món quà cần 9 tên khác nhau. Nếu có bé đã nhận ở lượt trước, lấy bạn đúng tiếp theo. Nhập theo thứ tự Mia, Ben, Lucy rồi bấm “Chốt 9 bé”."], ["C", "S14 • Mia • Khi hiện cả hai chiếc đèn", "🌙 Mia muốn chiếc đèn nào bên giường nhỉ? Gõ A hoặc B vào chat để giúp Cô Tamei buộc đúng thẻ tên cho Mia nhé! 3 bạn trả lời đúng nhanh nhất sẽ nhận 50 Bubbles mỗi bạn. Mỗi bạn nhận thưởng một lần trong trò chơi này nha!"], ["C", "S17 • Ben • Khi hiện cả hai chiếc xe", "🏎️ Đến lượt Ben rồi! Ben xin Santa chiếc xe nào nhỉ? Gõ A hoặc B vào chat để Cô Tamei gắn thẻ cho đúng nhé! 3 bạn trả lời đúng nhanh nhất chưa nhận thưởng ở lượt Mia sẽ nhận 50 Bubbles mỗi bạn."], ["C", "S20 • Lucy • Khi hiện cả hai bạn thú bông", "🧸 Còn một chiếc thẻ cuối cùng! Bạn thú bông nào sẽ cùng Lucy đến nhà bà? Gõ A hoặc B vào chat nhé! 3 bạn trả lời đúng nhanh nhất chưa nhận thưởng ở hai lượt trước sẽ nhận 50 Bubbles mỗi bạn."], ["C", "S21–23 • Sau khi cô gắn đủ thẻ", "Well done, helpers! Mia có đèn trăng, Ben có xe xanh dương, Lucy có thỏ bông. Cùng gõ “The presents are ready!” để báo Santa về lấy túi nào!"], ["C", "S24 • Hòm thư Geniebook", "Hai tuần qua, Geniebook đã nhận được rất nhiều thư gửi Santa. Nếu ông có thể làm một món quà kỳ lạ để giải quyết một rắc rối hằng ngày, con sẽ xin món gì? Vì sao? Cùng xem những ý tưởng của các bạn nhé!"], ["C", "S25–26 • Santa lên hình", "Christmas Radio lên sóng rồi! Các con thấy mấy chiếc phong bì đang bay lên? Cùng chào ông nào. Hello, Santa!"], ["N", "Khi Santa đọc thư", "Cô Tamei chọn 3 bé có mặt. Nếu thiếu, kiểm tra tên cô gửi riêng khi Santa đọc thư đầu. Ở tab Chốt DS 3 thư, ghi đúng 3 bé được đọc thư, mỗi bé 100 Bubbles. Bấm “Lưu” sau thư thứ ba."], ["P", "Khi đã chốt đúng bé • Nhắn riêng", "Ba mẹ ơi, khi Cô Tamei gọi tên, con muốn mở mic hay trả lời Santa qua chat ạ? Ba mẹ nhắn riêng cho Cô Bonnie biết nhé!"], ["@Q&A và gửi họ tên cho Cô Tamei", "14:27–14:38   •   Slide 30–63"], ["C", "14:27 • S30 • Mở Q&A", "Giờ chúng mình thử làm phóng viên nhé! Nếu được hỏi Santa một câu, con sẽ hỏi gì nhỉ? Cùng xem các bạn trên màn hình hỏi ông điều gì nào!"], ["N", "14:29 • Kiểm tra danh sách Giveaway", "Dán họ tên các bé đã gửi thư và đang ở Zoom vào Giveaway. Kiểm tra các tên đã lọc. Đối chiếu lại 3 bé Radio trước khi gửi danh sách."], ["P", "Khi tên Zoom khác tên trong thư", "Ba mẹ ơi, gia đình mình đang dùng tên Zoom [tên Zoom] phải không ạ? Ba mẹ nhắn riêng cho Cô Bonnie họ tên con đã dùng khi gửi thư để cô đối chiếu nhé."], ["N", "14:34 • Gửi riêng Cô Tamei", "Bấm “Xáo tên” một lần, kiểm tra bảng thưởng rồi chốt 34 bé. Bấm “Chép 34 họ tên” và gửi riêng Cô Tamei. Nếu thiếu, báo số thực tế ngay. Cô Tamei giữ nguyên thứ tự."], ["N", "Trước khi quay", "Đối chiếu với Cô Tamei trước khi quay. Nếu có thay đổi, sửa đúng vị trí và gửi lại danh sách. Không xáo lần hai. Chờ hết đoạn Santa nhớ tuần lộc. Khi đếm ngược seal-fie, Chị Bonnie chụp ảnh các bé được phép."], ["C", "S62–63 • Sau câu đùa của Santa", "Ba mẹ ơi, nếu đồng ý cho con chụp ảnh cùng Santa, ba mẹ giúp con bật camera nhé! Các con giơ hai tay làm vây hải cẩu, nhìn vào camera và giữ dáng 3 giây nào. 3, 2, 1… seal-fie!"], ["@Christmas Giveaway và tạm biệt", "14:38–14:45   •   Slide 66–68"], ["N", "Khi vòng quay bắt đầu", "Đối chiếu từng lượt với bảng thưởng. Gửi lời chúc sau khi Cô Tamei đọc tên. Kết thúc, bấm “Save • Tải CSV” để lưu cả ba nhóm. Sau buổi live, đánh dấu từng bé đã cộng rồi tải lại file."], ["C", "Trước lượt 1", "Đến giờ Christmas Giveaway rồi! Khi Santa hô “Ho, ho, ho”, cả nhà cùng gõ “SPIN!” nhé!"], ["C", "Sau lượt 1", "Chúc mừng 15 bạn đầu tiên, mỗi bạn nhận 20 Bubbles! Cả nhà cùng vỗ tay nào!"], ["C", "Sau lượt 2", "10 bạn vừa được gọi tên nhận 50 Bubbles mỗi bạn! Các con vẫy tay chào Santa nhé!"], ["C", "Sau lượt 3", "Chúc mừng 3 bạn vừa nhận 100 Bubbles mỗi bạn! Mình đã đi được nửa chặng đường rồi!"], ["C", "Sau lượt 4", "200 Bubbles cho mỗi bạn trong 3 bạn vừa được gọi tên! Chúc mừng các con!"], ["C", "Sau lượt 5", "Chúc mừng 2 bạn vừa nhận 100 Bubbles mỗi bạn! Cùng đếm ngược cho lượt cuối nhé!"], ["C", "Sau lượt 6", "Chúc mừng bạn nhận giải đặc biệt 300 Bubbles! Cả nhà cùng gửi thật nhiều trái tim cho bạn nhé!"], ["C", "S67 • Sau khi công bố", "Ba mẹ muốn kiểm tra phần thưởng của con vui lòng nhắn riêng cho Cô Bonnie họ tên con và phần con nhận quà nhé. Cảm ơn các con đã giúp Santa tìm lại túi quà!"], ["C", "S68 • Trước khi đóng Zoom", "Merry Christmas from Geniebook! Cảm ơn quý phụ huynh và các con đã cùng tham gia “Biệt Đội Giải Cứu Giáng Sinh”. Chúc gia đình mình một mùa Giáng sinh ấm áp. Hẹn gặp lại cả nhà!"]],titles=[],parts=[],tags={N:'Nội bộ',T:'Riêng Cô Tamei',P:'Riêng gia đình',C:'Cả phòng'};let timer;
+function say(t){$('alert').textContent=t;$('alert').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('alert').hidden=true,3700)}
+function el(parent,tag,text,click){let e=document.createElement(tag);if(text!=null)e.textContent=text;if(click)e.onclick=click;parent.append(e);return e}
+function preview(t,h){$('who').textContent=h;$('edit').value=t;$('box').showModal();$('edit').select()}
+async function clip(t){try{await navigator.clipboard.writeText(t);say('Đã chép. Kiểm tra người nhận trước khi dán.');$('box').close()}catch{if(!$('box').open)preview(t,'Chép thủ công');$('edit').select();say('Nhấn ⌘C hoặc Ctrl+C để sao chép.')}}
+$('copy').onclick=()=>{if(/\[.+?\]/.test($('edit').value)&&!confirm('Tin còn dấu [ ]. Chị đã kiểm tra nội dung chưa?'))return;clip($('edit').value)}
+for(let [a,b,c] of data){if(a.startsWith('@')){titles.push(b);parts.push([]);$('page').add(new Option(a.slice(1),parts.length-1))}else parts.at(-1).push([a,b,c])}
+function msg(root,[a,b,c],lock=false){let x=el(root,'article');x.className=a.toLowerCase();if(a!='N'){let btn=el(x,'button','Chép • '+tags[a],()=>preview(c,tags[a]+' • '+b));btn.className=a;btn.disabled=lock}
+el(x,'b',(a=='N'?'Nội bộ   /   ':'')+b);el(x,'p',c)}
+function chat(){let i=+$('page').value;$('msgs').replaceChildren();el($('msgs'),'b',titles[i]);for(let r of parts[i])if(!$('filter').value||r[0]==$('filter').value)msg($('msgs'),r,false)}
+$('page').onchange=$('filter').onchange=chat;
+document.querySelectorAll('nav button').forEach((btn,i)=>btn.onclick=()=>{document.querySelectorAll('main').forEach((m,j)=>m.hidden=i!==j);document.querySelectorAll('nav button').forEach((b,j)=>b.className=i===j?'on':'');window.scrollTo(0,0)})
+chat()
+const lines=s=>s.split(/\r?\n/).map(n=>n.trim()).filter(Boolean), rr=[]
+function info(j){
+ let ready=rr.filter(r=>r[0].value.trim()&&r[j].value),names=ready.filter(r=>r[j].value==='Có mặt').map(r=>r[0].value.trim())
+ $('n'+j).textContent=names.length+'/6 có mặt • '+(ready.length<6?'Còn '+(6-ready.length)+' chưa kiểm tra':names.length>=3?'Đủ 3 bé':'Thiếu '+(3-names.length)+' bé')
+ $('b'+j).onclick=()=>clip('Radio lần '+j+' • '+$('n'+j).textContent+(names.length?'\n'+names.join('\n'):''))
+}
+function refresh(){info(1);info(2);syncRadio()}
+for(let i=0;i<6;i++){
+ let tr=el($('radio'),'tr'),x=el(el(tr,'td'),'input');x.placeholder='Bé '+(i+1);let r=[x];rr.push(r)
+ for(let j of [1,2]){let e=el(el(tr,'td'),'select');for(let a of ['','Có mặt','Vắng','Chưa rõ'])e.add(new Option(a||'Chưa kiểm tra',a));e.onchange=refresh;r.push(e)}
+ x.oninput=()=>{r[1].value=r[2].value='';refresh()}
+ x.onpaste=e=>{let l=lines(e.clipboardData.getData('text'));if(l.length<2)return;e.preventDefault();if(l.length>6-i)return say('Chỉ dán 6 bé vào ô đầu tiên.');l.forEach((a,k)=>{let y=rr[i+k][0];if(y.value!==a){y.value=a;y.oninput()}})}
+}
+const key='GB-191226-Bonnie34v1',norm=x=>x.trim().replace(/\s+/g,' ').normalize('NFC'),id=x=>norm(x).toLowerCase();
+let st={q:"",ql:false,shuffled:false,r:['','',''],g:[],rl:false,gl:false,notes:{},paid:{},pool:'',attendance:[]}
+try{
+ let raw=localStorage.getItem(key)
+ if(raw) Object.assign(st,JSON.parse(raw))
+ else {
+ let old=JSON.parse(localStorage.getItem('GB-191226-Bonnie6')||'null')
+ if(old){
+ for(let k of ['attendance','r','rl','pool'])if(old[k]!=null)st[k]=old[k]
+ for(let n of st.r){let k='@'+id(n)+'/100';if(old.notes?.[k])st.notes[k]=old.notes[k];if(old.paid?.[k])st.paid[k]=true}
+ say('Đã lấy lại danh sách cũ. Kiểm tra và chốt lại Giveaway theo 34 suất.')
+ }}
+}catch{}
+function saveLocal(){
+ try{localStorage.setItem(key,JSON.stringify(st));$('stored').textContent='Tự lưu trên trình duyệt này • CSV gồm các nhóm đã chốt. Chỉ dùng nội bộ.'}catch{$('stored').textContent='Không tự lưu được. Hãy tải CSV trước khi đóng.'}
+}
+function syncRadio(){
+ st.attendance=rr.map(r=>r.map(e=>e.value));$('pick').replaceChildren()
+ for(let [name,first,last] of st.attendance)if(name) $('pick').append(new Option(last||first,name))
+ saveLocal()
+}
+st.attendance.forEach((r,i)=>r.forEach((x,j)=>rr[i][j].value=x));refresh()
+const plan=[[15,20],[10,50],[3,100],[3,200],[2,100],[1,300]]
+const slots=plan.flatMap(([n,v],i)=>Array(n).fill([i+1,v]))
+let pos=1
+plan.forEach(([n,v],i)=>{let card=el($('rounds'),'div');el(card,'b','Lượt '+(i+1)+' · '+(n===1?pos:pos+'–'+(pos+n-1)));el(card,'span',n+' × '+v+' Bubbles');pos+=n})
+const fields=st.r.map((v,i)=>{
+ let p=el($('three'),'p');el(p,'b','Thư '+(i+1)+'　');let x=el(p,'input');x.style.width='70%';x.placeholder='Họ tên đầy đủ';x.setAttribute('list','pick');x.value=v;x.oninput=()=>{st.r[i]=norm(x.value);update()};x.onpaste=e=>{let a=lines(e.clipboardData.getData('text'));if(a.length<2)return;e.preventDefault();a.slice(0,3-i).forEach((n,j)=>fields[j+i].value=st.r[j+i]=norm(n));update()};return x
+})
+$('gift').value=st.pool
+const valid=a=>a.every(Boolean)&&new Set(a.map(id)).size===a.length
+function pool(){let seen=new Set(st.rl?st.r.map(id):[]);return lines(st.pool).map(norm).filter(n=>{if(seen.has(id(n)))return false;seen.add(id(n));return true})}
+$('quiz').value=st.q
+function quiz(){return lines(st.q).map(norm)}
+function ledgerKey(r,n,v){return (r.startsWith('Quà')?'gift:':'')+'@'+id(n)+'/'+v}
+function entries(){return [...(st.ql?quiz().map((n,i)=>['Quà '+(i+1),n,50]):[]),...(st.rl?st.r.map((n,i)=>['Thư '+(i+1),n,100]):[]),...(st.gl?st.g.map((n,i)=>['Lượt '+slots[i][0],n,slots[i][1]]):[])]}
+function table(root,heads){
+ root.replaceChildren();root.className='board';let a=el(root,'table'),tr=a.insertRow();heads.forEach(h=>el(tr,'th',h));return a
+}
+function notes(){
+ let a=table($('ledger'),['#','Phần','Họ tên','Bubbles','Ghi chú','Đã cộng'])
+ entries().forEach(([r,n,v],i)=>{
+ let tr=a.insertRow(),k=ledgerKey(r,n,v);[i+1,r,n,v].forEach(x=>tr.insertCell().textContent=x)
+ let t=el(tr.insertCell(),'input');t.value=st.notes[k]||'';t.placeholder='Ghi chú';t.oninput=()=>{st.notes[k]=t.value;saveLocal()}
+ let box=el(tr.insertCell(),'input');box.type='checkbox';box.checked=!!st.paid[k];tr.className=box.checked?'ok':''
+ box.onchange=()=>{st.paid[k]=box.checked;tr.className=box.checked?'ok':'';totals();saveLocal()}
+ })
+}
+function totals(){
+ let a=entries(),sum=a.reduce((s,[r,n,v])=>s+v,0),done=a.filter(([r,n,v])=>st.paid[ledgerKey(r,n,v)]).length
+ $('summary').textContent='Đã chốt '+a.length+'/46 suất • '+sum.toLocaleString('vi-VN')+' / 2.950 Bubbles • Đã cộng '+done+'/'+a.length
+ $('save').disabled=false
+}
+function conflict(){return st.r.filter(n=>n&&st.g.some(g=>id(g)===id(n)))}
+function issue(){
+ if(st.g.length<34)return 'Còn thiếu '+(34-st.g.length)+' bé để chốt.'
+ if(!valid(st.g))return 'Có tên trùng hoặc dòng trống trong bảng. Hãy sửa trước khi chốt.'
+ if(st.rl&&conflict().length)return 'Trùng Radio: '+conflict().join(', ')+'. Hãy thay tên ở đúng dòng.'
+ return ''
+}
+function update(){
+ fields.forEach(x=>x.disabled=st.rl)
+ $('lockR').hidden=st.rl;$('changeR').hidden=!st.rl
+ $('rc').textContent=st.rl?'Đã chốt 3 thư • 300 Bubbles.':!valid(st.r)?'Cần 3 họ tên khác nhau.':st.gl&&conflict().length?'Trùng Giveaway: '+conflict().join(', ')+'. Mở khóa Giveaway để thay tên.':'Kiểm tra họ tên rồi bấm Lưu.'
+ let q=quiz()
+ $('quiz').disabled=st.ql;$('lockQ').textContent=st.ql?'Mở khóa để sửa':'Chốt 9 bé'
+ $('qc').textContent=st.ql?'Đã chốt 9 bé • 450 Bubbles.':q.length+'/9 bé • '+(!valid(q)?'Tên trùng, vui lòng kiểm tra.':q.length>9?'Thừa '+(q.length-9)+' tên.':q.length===9?'Sẵn sàng chốt.':'Cần thêm '+(9-q.length)+' tên.')
+ let qt=table($('qview'),['STT','Họ tên','Bubbles / bé'])
+ q.forEach((n,i)=>{let tr=qt.insertRow();for(let v of [i+1,n,50])tr.insertCell().textContent=v})
+ let a=pool(),filtered=lines(st.pool).length-a.length
+ $('gift').disabled=st.gl;$('mix').hidden=st.gl
+ $('count').textContent=(st.gl?'Đã chốt 34 bé • 2.200 Bubbles.':a.length+' tên hợp lệ • Đã lọc '+filtered+' dòng trùng hoặc trùng Radio. '+(issue()||(st.shuffled?'Đã xáo. Kiểm tra và chốt bảng bên dưới.':'Đang giữ thứ tự dán. Bấm Xáo tên để đổi thứ tự.')))+(!st.rl?' Radio chưa chốt. Chị kiểm tra để tránh trùng tên nhé.':'')
+ $('lockG').textContent=st.gl?'Mở khóa Giveaway':'Chốt 34 bé'
+ document.querySelectorAll('#preview input').forEach(x=>x.disabled=st.gl)
+ notes();totals();saveLocal()
+}
+function draw(){
+ let a=table($('preview'),['STT','Họ tên','Lượt','Bubbles / bé'])
+ st.g.forEach((n,i)=>{let tr=a.insertRow();tr.style.background=slots[i][0]%2?'#eff9ff':'white';tr.insertCell().textContent=i+1;let x=el(tr.insertCell(),'input');x.value=n;x.oninput=()=>{st.g[i]=norm(x.value);update()};for(let v of slots[i])tr.insertCell().textContent=v})
+ update()
+}
+function resetPreview(){st.shuffled=false;st.g=pool().slice(0,34);draw()}
+$('lockQ').onclick=()=>{
+ if(!st.ql&&(quiz().length!==9||!valid(quiz())))return say($('qc').textContent)
+ st.ql=!st.ql;update();say(st.ql?'Đã lưu 9 bé vào Sổ Bubbles.':'Có thể sửa danh sách quà.')
+}
+$('quiz').oninput=()=>{st.q=$('quiz').value;update()}
+$('copyQ').onclick=()=>quiz().length?clip(quiz().join('\n')):say('Chưa có tên để chép.')
+$('lockR').onclick=()=>{
+ if(!valid(st.r)||st.gl&&conflict().length)return say($('rc').textContent)
+ st.rl=true
+ if(!st.gl){
+ let keep=st.g.filter(n=>!st.r.map(id).includes(id(n)))
+ let ids=new Set(keep.map(id))
+ st.g=keep.concat(pool().filter(n=>!ids.has(id(n)))).slice(0,34)
+ }
+ draw();say('Đã lưu 3 bé vào Sổ Bubbles.')
+}
+$('changeR').onclick=()=>{st.rl=false;update();fields[0].focus()}
+$('gift').oninput=()=>{st.pool=$('gift').value;resetPreview()}
+$('mix').onclick=()=>{
+ let a=pool()
+ if(!a.length)return say('Cần ít nhất một tên hợp lệ để xáo.')
+ if(st.shuffled&&!confirm('Xáo lại sẽ đổi bảng thưởng. Tiếp tục?'))return
+ for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ st.shuffled=true;st.g=a.slice(0,34);draw();say('Đã xáo '+a.length+' tên. '+(issue()||'Kiểm tra bảng trước khi chốt.'))
+}
+$('lockG').onclick=()=>{
+ if(st.gl){if(!confirm('Mở khóa để sửa? Giữ nguyên thứ tự đã công bố.'))return}
+ else if(issue())return say(issue())
+ st.gl=!st.gl;update();say(st.gl?'Đã chốt 34 bé. Có thể chép tên và tải CSV.':'Đã mở khóa. Sửa trực tiếp trong bảng.')
+}
+$('g').onclick=()=>st.gl?clip(st.g.join('\n')):say(issue()||'Bấm Chốt 34 bé trước khi chép.')
+$('save').onclick=()=>{
+ let a=entries();if(!a.length)return say('Hãy chốt ít nhất một nhóm để tải CSV.');if(a.length<46&&!confirm('Chỉ tải '+a.length+' suất đã chốt?'))return
+ const data=[['STT','Phần thưởng','Họ tên','Bubbles','Ghi chú','Đã cộng'],...a.map(([r,n,v],i)=>{let k=ledgerKey(r,n,v);return [i+1,r,n,v,st.notes[k]||'',st.paid[k]?'Đã cộng':'Chưa cộng']})]
+ const csv=data.map(row=>row.map(z=>'"'+String(z).replace(/^\s*[=+@-]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\r\n')
+ let link=el(document.body,'a');link.download='Geniebook_19122026_'+a.length+'suat_'+new Date().toTimeString().slice(0,8).replaceAll(':','')+'.csv';link.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));link.click();setTimeout(()=>{URL.revokeObjectURL(link.href);link.remove()},3000)
+}
+if(!st.g.length)st.g=pool().slice(0,34)
+draw()
+</script></html>
